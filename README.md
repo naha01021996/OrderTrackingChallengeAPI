@@ -21,9 +21,10 @@ The application follows Layered Architecture to maintain the separation of conce
 - Integrated ASP.NET Core Identity for registration and authentication
 - Secured the Branch API and validated using Swagger Authorize
 - Integrated the DummyJson API, SQLLite based Caching, configurable cache expiration and fallback to previously syncronized data. 
+- Global Exception Handling done
 
 ## Next Steps
-- Global Exception Handling
+- Order Flow
 
 
 

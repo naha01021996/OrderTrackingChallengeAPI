@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using OrderTrackingChallengeAPI.Data;
+using OrderTrackingChallengeAPI.ExceptionHandlers;
 using OrderTrackingChallengeAPI.Implementations.Clients;
 using OrderTrackingChallengeAPI.Implementations.Repositories;
 using OrderTrackingChallengeAPI.Implementations.Services;
@@ -67,6 +68,8 @@ builder.Services.AddHttpClient<IDummyJsonClient, DummyJsonClient>("DummyJsonAPI"
 
 builder.Services.AddScoped<ICatalogRepository, CatalogRepository>();
 builder.Services.AddScoped<ICatalogService, CatalogService>();
+builder.Services.AddExceptionHandler<GloblaExceptionHandler>()
+    .AddProblemDetails();
 
 var app = builder.Build();
 
@@ -78,6 +81,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseExceptionHandler();
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -85,4 +89,5 @@ app.MapControllers();
 
 app.MapGroup("/api/auth")
     .MapIdentityApi<IdentityUser>();
+
 app.Run();
