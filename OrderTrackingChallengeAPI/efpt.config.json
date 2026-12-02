@@ -51,11 +51,23 @@
          "ObjectType": 0
       },
       {
+         "Name": "CatalogSyncState",
+         "ObjectType": 0
+      },
+      {
+         "Name": "Categories",
+         "ObjectType": 0
+      },
+      {
          "Name": "OrderItems",
          "ObjectType": 0
       },
       {
          "Name": "Orders",
+         "ObjectType": 0
+      },
+      {
+         "Name": "Products",
          "ObjectType": 0
       }
    ],

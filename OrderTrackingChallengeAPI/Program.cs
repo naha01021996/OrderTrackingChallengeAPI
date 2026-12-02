@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using OrderTrackingChallengeAPI.Data;
+using OrderTrackingChallengeAPI.Implementations.Clients;
 using OrderTrackingChallengeAPI.Implementations.Repositories;
 using OrderTrackingChallengeAPI.Implementations.Services;
+using OrderTrackingChallengeAPI.Interfaces.Clients;
 using OrderTrackingChallengeAPI.Interfaces.Repositories;
 using OrderTrackingChallengeAPI.Interfaces.Services;
 
@@ -55,6 +57,16 @@ builder.Services.AddIdentityApiEndpoints<IdentityUser>(options =>
     options.User.RequireUniqueEmail = true;
 }).AddEntityFrameworkStores<AuthDbContext>();
 builder.Services.AddAuthorization();
+
+builder.Services.AddHttpClient<IDummyJsonClient, DummyJsonClient>("DummyJsonAPI", client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["DummyJson:BaseUrl"] ?? "https://dummyjson.com/");
+    client.DefaultRequestHeaders.Add("Accept", "application/json");
+    client.Timeout = TimeSpan.FromSeconds(builder.Configuration.GetValue<double>("DummyJson:TimeoutSeconds", 5));
+});
+
+builder.Services.AddScoped<ICatalogRepository, CatalogRepository>();
+builder.Services.AddScoped<ICatalogService, CatalogService>();
 
 var app = builder.Build();
 

@@ -20,9 +20,10 @@ The application follows Layered Architecture to maintain the separation of conce
 - Added the Branch API - Controller, Service and Repository - Verified the Db is working
 - Integrated ASP.NET Core Identity for registration and authentication
 - Secured the Branch API and validated using Swagger Authorize
+- Integrated the DummyJson API, SQLLite based Caching, configurable cache expiration and fallback to previously syncronized data. 
 
 ## Next Steps
-- Next we will integrate the Dummy External API
+- Global Exception Handling
 
 
 
@@ -35,3 +36,4 @@ Integer Monetory storage | To avoid the floating point precision issue in SQLite
 ASP.NET Core Identity|Provides built-in secure user management and reduces the custom authentication complexity
 Separate Authentication DbContext | separate identity migrations from db first business entities while using the same db
 Built-in Bearer Tokens|uses ASP.NET Core Identity's built-in token generation, validation and refresh mechanisms, to reduce the development complexity and the riskof security vulnurabilities.
+Discount Percentage | Assuming Discount percentage is not calculated for this assessment. 

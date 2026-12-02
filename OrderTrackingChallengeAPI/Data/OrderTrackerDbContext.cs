@@ -28,9 +28,15 @@ public partial class OrderTrackerDbContext : DbContext
 
     public virtual DbSet<Branch> Branches { get; set; }
 
+    public virtual DbSet<CatalogSyncState> CatalogSyncStates { get; set; }
+
+    public virtual DbSet<Category> Categories { get; set; }
+
     public virtual DbSet<Order> Orders { get; set; }
 
     public virtual DbSet<OrderItem> OrderItems { get; set; }
+
+    public virtual DbSet<Product> Products { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -101,6 +107,23 @@ public partial class OrderTrackerDbContext : DbContext
             entity.Property(e => e.IsActive).HasDefaultValue(1);
         });
 
+        modelBuilder.Entity<CatalogSyncState>(entity =>
+        {
+            entity.ToTable("CatalogSyncState");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.LastSuccessfulSyncDate).IsRequired();
+        });
+
+        modelBuilder.Entity<Category>(entity =>
+        {
+            entity.HasKey(e => e.CategoryCode);
+
+            entity.Property(e => e.CategoryName).IsRequired();
+            entity.Property(e => e.IsActive).HasDefaultValue(1);
+            entity.Property(e => e.Url).HasColumnName("URL");
+        });
+
         modelBuilder.Entity<Order>(entity =>
         {
             entity.HasIndex(e => e.OrderStatus, "IX_Orders_OrderStatus");
@@ -126,6 +149,23 @@ public partial class OrderTrackerDbContext : DbContext
 
             entity.HasOne(d => d.Order).WithMany(p => p.OrderItems)
                 .HasForeignKey(d => d.OrderId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+        });
+
+        modelBuilder.Entity<Product>(entity =>
+        {
+            entity.HasIndex(e => e.CategoryCode, "IX_Products_CategoryCode");
+
+            entity.HasIndex(e => e.ProductName, "IX_Products_ProductName");
+
+            entity.Property(e => e.ProductId).ValueGeneratedNever();
+            entity.Property(e => e.CategoryCode).IsRequired();
+            entity.Property(e => e.IsActive).HasDefaultValue(1);
+            entity.Property(e => e.ProductName).IsRequired();
+            entity.Property(e => e.Thumbnail).HasColumnName("thumbnail");
+
+            entity.HasOne(d => d.CategoryCodeNavigation).WithMany(p => p.Products)
+                .HasForeignKey(d => d.CategoryCode)
                 .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
