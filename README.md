@@ -27,9 +27,16 @@ The application follows Layered Architecture to maintain the separation of conce
 - Added the OrderService and the business for logic for the order creation
 - Added the Controller, optimized the service (business logic)
 - Implemented Order filtering, details and cancellation
+- Payment flow implemented
 
-## Next Steps
-- Background Services for the payment
+## Pending Tasks
+- Payment restart recovery testing
+- Email simulation
+- Duplicate email prevention
+- Automatic fulfillment status progression
+- SignalR realTime status Updates
+- Angular FrontEnd
+
 
 
 

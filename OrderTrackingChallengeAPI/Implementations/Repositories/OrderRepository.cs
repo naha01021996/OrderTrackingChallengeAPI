@@ -62,16 +62,49 @@ namespace OrderTrackingChallengeAPI.Implementations.Repositories
 
         public async Task<bool> CancelOrder(int orderId, string userId, CancellationToken token)
         {
-            var order = await _dbContext.Orders.Where(x => x.UserId == userId && x.OrderId == orderId).FirstOrDefaultAsync(token);
-            if(order == null) return false;
-            if (order.OrderStatus != (int)OrderStatus.Pending) return false;
-            order.OrderStatus = (int)OrderStatus.Cancelled;
+            return await UpdateOrderStatus(orderId, OrderStatus.Cancelled, "Cancelled by User", token, userId);
+        }
+
+        public async Task<bool> UpdateOrderStatus(int orderId, OrderStatus status, string reason, CancellationToken token, string userId = null)
+        {
+            Order? order = null;
+            if (!string.IsNullOrEmpty(userId))
+            {
+                order = await _dbContext.Orders.Where(x => x.UserId == userId && x.OrderId == orderId).FirstOrDefaultAsync(token);
+            }
+            else
+            {
+                order = await _dbContext.Orders.Where(x => x.OrderId == orderId).FirstOrDefaultAsync(token);
+            }
+
+            if (order == null) return false;
+            switch (status)
+            {
+                case OrderStatus.Paid:
+                case OrderStatus.Failed:
+                case OrderStatus.Cancelled:
+                    if (order.OrderStatus != (int)OrderStatus.Pending)
+                        return false;
+                    break;
+                case OrderStatus.OutForDelivery:
+                case OrderStatus.ReadyForPickup:
+                    if (order.OrderStatus != (int)OrderStatus.Paid)
+                        return false;
+                    break;
+                case OrderStatus.Completed:
+                    if(order.OrderStatus != (int)OrderStatus.OutForDelivery && order.OrderStatus != (int)OrderStatus.ReadyForPickup)
+                        return false;
+                    break;
+                default:
+                    return false;
+            }
+            order.OrderStatus = (int)status;
             order.OrderStatusHistories.Add(new OrderStatusHistory
             {
                 ChangedDate = DateTime.Now.ToString("o"),
                 OrderId = orderId,
                 OrderStatus = order.OrderStatus,
-                Reason = "Cancelled by User"
+                Reason = reason
             });
             await _dbContext.SaveChangesAsync(token); return true;
         }
