@@ -42,10 +42,10 @@ namespace OrderTrackingChallengeAPI.Implementations.Services
                 };
             }
 
-            var products = await _catalogService.GetAllProducts(token);
+            var products = (await _catalogService.GetAllProducts(token)).ToDictionary(p => p.Id);
             order.Items.ForEach(item =>
             {
-                var product = products.FirstOrDefault(p => p.Id == item.ProductId);
+                var product = products.GetValueOrDefault(item.ProductId);
                 if (product == null)
                 {
                     throw new ArgumentException($"Product with ID {item.ProductId} does not exist.");
@@ -73,6 +73,8 @@ namespace OrderTrackingChallengeAPI.Implementations.Services
                     {
                         throw new ArgumentException("Delivery address is required for delivery orders.");
                     }
+                    order.PickUpBranchId = null;
+                    order.PickUpTime = null;
                     break;
                 case FulfillmentType.Pickup:
                     if (!order.PickUpBranchId.HasValue || !order.PickUpTime.HasValue)
@@ -105,13 +107,13 @@ namespace OrderTrackingChallengeAPI.Implementations.Services
                 OrderItems = order.Items.Select(item => new Models.OrderItem
                 {
                     ProductId = item.ProductId,
-                    ProductName = products.First(p => p.Id == item.ProductId).Title,
+                    ProductName = products.GetValueOrDefault(item.ProductId).Title,
                     Quantity = item.Quantity,
-                    AmountPerItem = Convert.ToInt32(products.First(p => p.Id == item.ProductId).Price * 100),
-                    TotalAmount = Convert.ToInt32(products.First(p => p.Id == item.ProductId).Price * item.Quantity * 100)
+                    AmountPerItem = Convert.ToInt32(products.GetValueOrDefault(item.ProductId).Price * 100),
+                    TotalAmount = Convert.ToInt32(products.GetValueOrDefault(item.ProductId).Price * item.Quantity * 100)
                 }).ToList(),
                 OrderStatus = (int)OrderStatus.Pending,
-                TotalAmount = order.Items.Sum(item => Convert.ToInt32(products.First(p => p.Id == item.ProductId).Price * item.Quantity * 100)) + deliveryFee,
+                TotalAmount = order.Items.Sum(item => Convert.ToInt32(products.GetValueOrDefault(item.ProductId).Price * item.Quantity * 100)) + deliveryFee,
                 PickUpBranchId = order.PickUpBranchId,
                 PickUpTime = order.PickUpTime?.ToString("o"),
                 UserId = userId,
