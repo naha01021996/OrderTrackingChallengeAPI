@@ -36,4 +36,6 @@ public partial class Order
     public virtual ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
 
     public virtual Branch PickUpBranch { get; set; }
+
+    public virtual AspNetUser User { get; set; }
 }
