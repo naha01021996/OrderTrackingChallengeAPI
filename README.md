@@ -23,6 +23,7 @@ The application follows Layered Architecture to maintain the separation of conce
 - Integrated the DummyJson API, SQLLite based Caching, configurable cache expiration and fallback to previously syncronized data. 
 - Global Exception Handling done
 - Extended db schema for order lifecycle and payement tracking
+- Added Request DTOs and Repository for order creation
 
 ## Next Steps
 - Order Flow
@@ -39,3 +40,4 @@ ASP.NET Core Identity|Provides built-in secure user management and reduces the c
 Separate Authentication DbContext | separate identity migrations from db first business entities while using the same db
 Built-in Bearer Tokens|uses ASP.NET Core Identity's built-in token generation, validation and refresh mechanisms, to reduce the development complexity and the riskof security vulnurabilities.
 Discount Percentage | Assuming Discount percentage is not calculated for this assessment. 
+Delivery Fee | Assuming its configurable and adding in the appsettings.json file

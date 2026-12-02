@@ -71,6 +71,8 @@ builder.Services.AddScoped<ICatalogService, CatalogService>();
 builder.Services.AddExceptionHandler<GloblaExceptionHandler>()
     .AddProblemDetails();
 
+builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
