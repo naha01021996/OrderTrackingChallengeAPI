@@ -26,9 +26,10 @@ The application follows Layered Architecture to maintain the separation of conce
 - Added Request DTOs and Repository for order creation
 - Added the OrderService and the business for logic for the order creation
 - Added the Controller, optimized the service (business logic)
+- Implemented Order filtering, details and cancellation
 
 ## Next Steps
-- Order Flow
+- Background Services for the payment
 
 
 

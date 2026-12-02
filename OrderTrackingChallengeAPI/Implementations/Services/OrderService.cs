@@ -159,5 +159,58 @@ namespace OrderTrackingChallengeAPI.Implementations.Services
                 throw;
             }
         }
+    
+        public async Task<List<OrderSummaryDTO>> GetOrders(string userId, CancellationToken token, int? status = null, FulfillmentType? fulfillment = null, DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            return (await _orderRepository.GetOrders(userId, token, status, fulfillment, fromDate, toDate)).Select(x => new OrderSummaryDTO
+            {
+                CreatedDate = x.CreatedDate,
+                FulfillmentType = (FulfillmentType)x.FulfillmentType,
+                OrderId = x.OrderId,
+                OrderStatus = (OrderStatus)x.OrderStatus,
+                TotalAmount = x.TotalAmount / 100m
+            }).ToList();
+        }
+
+        public async Task<OrderDetailsDTO?> GetOrderDetailsById(int orderId, string userId, CancellationToken token)
+        {
+            var order = await _orderRepository.GetOrderById(orderId, userId, token);
+            if(order == null)
+            {
+                return null;
+            }
+            return new OrderDetailsDTO()
+            {
+                FulfillmentType = (FulfillmentType)order.FulfillmentType,
+                CreatedDate = order.CreatedDate,
+                OrderId = order.OrderId,
+                OrderStatus = (OrderStatus)order.OrderStatus,
+                TotalAmount = order.TotalAmount / 100m,
+                DeliveryAddress = order.DeliveryAddress,
+                DeliveryFee = order.DeliveryFee/100m,
+                FailureReason = order.FailureReason,
+                Items = order.OrderItems.Select(x => new OrderItemDTO()
+                {
+                    AmountPerItem = x.AmountPerItem / 100m,
+                    ProductId = x.ProductId,
+                    ProductName = x.ProductName,
+                    Quantity = x.Quantity,
+                    TotalAmount = x.TotalAmount / 100m
+                }).ToList(),
+                PickUpBranchId = order.PickUpBranchId,
+                PickUpTime = order.PickUpTime,
+                StatusHistory = order.OrderStatusHistories.Select(x=> new OrderStatusHistoryDTO()
+                {
+                    ChangedDate = x.ChangedDate,
+                    OrderStatus = (OrderStatus)x.OrderStatus,
+                    Reason = x.Reason
+                }).OrderByDescending(x=>x.ChangedDate).ToList()
+            };
+        }
+
+        public async Task<bool> CancelOrder(int orderId, string userId, CancellationToken token)
+        {
+            return await _orderRepository.CancelOrder(orderId, userId, token);
+        }
     }
 }
