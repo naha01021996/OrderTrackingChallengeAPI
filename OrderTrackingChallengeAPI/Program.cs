@@ -72,6 +72,7 @@ builder.Services.AddExceptionHandler<GloblaExceptionHandler>()
     .AddProblemDetails();
 
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<IOrderService, OrderService>();
 
 var app = builder.Build();
 
