@@ -24,6 +24,7 @@ The application follows Layered Architecture to maintain the separation of conce
 - Global Exception Handling done
 - Extended db schema for order lifecycle and payement tracking
 - Added Request DTOs and Repository for order creation
+- Added the OrderService and the business for logic for the order creation
 
 ## Next Steps
 - Order Flow
