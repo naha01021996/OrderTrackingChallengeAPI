@@ -33,7 +33,17 @@ public partial class Order
 
     public string PickUpTime { get; set; }
 
+    public string IdempotencyKey { get; set; }
+
+    public string FailureReason { get; set; }
+
+    public virtual OrderEmail OrderEmail { get; set; }
+
     public virtual ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
+
+    public virtual ICollection<OrderStatusHistory> OrderStatusHistories { get; set; } = new List<OrderStatusHistory>();
+
+    public virtual ICollection<PaymentAttempt> PaymentAttempts { get; set; } = new List<PaymentAttempt>();
 
     public virtual Branch PickUpBranch { get; set; }
 

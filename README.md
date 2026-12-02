@@ -22,6 +22,7 @@ The application follows Layered Architecture to maintain the separation of conce
 - Secured the Branch API and validated using Swagger Authorize
 - Integrated the DummyJson API, SQLLite based Caching, configurable cache expiration and fallback to previously syncronized data. 
 - Global Exception Handling done
+- Extended db schema for order lifecycle and payement tracking
 
 ## Next Steps
 - Order Flow

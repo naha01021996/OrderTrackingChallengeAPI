@@ -34,7 +34,13 @@ public partial class OrderTrackerDbContext : DbContext
 
     public virtual DbSet<Order> Orders { get; set; }
 
+    public virtual DbSet<OrderEmail> OrderEmails { get; set; }
+
     public virtual DbSet<OrderItem> OrderItems { get; set; }
+
+    public virtual DbSet<OrderStatusHistory> OrderStatusHistories { get; set; }
+
+    public virtual DbSet<PaymentAttempt> PaymentAttempts { get; set; }
 
     public virtual DbSet<Product> Products { get; set; }
 
@@ -130,7 +136,10 @@ public partial class OrderTrackerDbContext : DbContext
 
             entity.HasIndex(e => new { e.CreatedDate, e.UserId }, "IX_Orders_UserId_CreatedDate");
 
+            entity.HasIndex(e => new { e.UserId, e.IdempotencyKey }, "UX_Orders_UserId_IdempotencyKey").IsUnique();
+
             entity.Property(e => e.CreatedDate).IsRequired();
+            entity.Property(e => e.IdempotencyKey).IsRequired();
             entity.Property(e => e.OrderStatus).HasDefaultValue(1);
             entity.Property(e => e.UserId).IsRequired();
 
@@ -141,6 +150,18 @@ public partial class OrderTrackerDbContext : DbContext
                 .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
+        modelBuilder.Entity<OrderEmail>(entity =>
+        {
+            entity.HasIndex(e => e.OrderId, "IX_OrderEmails_OrderId").IsUnique();
+
+            entity.Property(e => e.CreatedDate).IsRequired();
+            entity.Property(e => e.EmailStatus).HasDefaultValue(1);
+
+            entity.HasOne(d => d.Order).WithOne(p => p.OrderEmail)
+                .HasForeignKey<OrderEmail>(d => d.OrderId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+        });
+
         modelBuilder.Entity<OrderItem>(entity =>
         {
             entity.HasIndex(e => e.OrderId, "IX_OrderItems_OrderId");
@@ -148,6 +169,30 @@ public partial class OrderTrackerDbContext : DbContext
             entity.Property(e => e.ProductName).IsRequired();
 
             entity.HasOne(d => d.Order).WithMany(p => p.OrderItems)
+                .HasForeignKey(d => d.OrderId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+        });
+
+        modelBuilder.Entity<OrderStatusHistory>(entity =>
+        {
+            entity.HasKey(e => e.HistoryId);
+
+            entity.ToTable("OrderStatusHistory");
+
+            entity.Property(e => e.ChangedDate).IsRequired();
+
+            entity.HasOne(d => d.Order).WithMany(p => p.OrderStatusHistories)
+                .HasForeignKey(d => d.OrderId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+        });
+
+        modelBuilder.Entity<PaymentAttempt>(entity =>
+        {
+            entity.HasIndex(e => new { e.OrderId, e.AttemptNumber }, "UX_Orders_PaymentAttempts").IsUnique();
+
+            entity.Property(e => e.PaymentStatus).HasDefaultValue(1);
+
+            entity.HasOne(d => d.Order).WithMany(p => p.PaymentAttempts)
                 .HasForeignKey(d => d.OrderId)
                 .OnDelete(DeleteBehavior.ClientSetNull);
         });

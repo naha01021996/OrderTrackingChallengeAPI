@@ -59,11 +59,23 @@
          "ObjectType": 0
       },
       {
+         "Name": "OrderEmails",
+         "ObjectType": 0
+      },
+      {
          "Name": "OrderItems",
          "ObjectType": 0
       },
       {
          "Name": "Orders",
+         "ObjectType": 0
+      },
+      {
+         "Name": "OrderStatusHistory",
+         "ObjectType": 0
+      },
+      {
+         "Name": "PaymentAttempts",
          "ObjectType": 0
       },
       {
