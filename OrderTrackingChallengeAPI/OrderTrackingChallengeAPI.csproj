@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Interfaces\Services\Interfaces\**" />
+    <Content Remove="Interfaces\Services\Interfaces\**" />
+    <EmbeddedResource Remove="Interfaces\Services\Interfaces\**" />
+    <None Remove="Interfaces\Services\Interfaces\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Controllers\" />
+    <Folder Include="Implementations\Services\" />
+    <Folder Include="Interfaces\Repositories\" />
+    <Folder Include="Interfaces\Services\" />
+    <Folder Include="Implementations\Repositories\" />
+    <Folder Include="Models\" />
+    <Folder Include="Data\" />
+    <Folder Include="Database\" />
+  </ItemGroup>
+
+</Project>

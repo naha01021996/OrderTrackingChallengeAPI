@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37710.0 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderTrackingChallengeAPI", "OrderTrackingChallengeAPI\OrderTrackingChallengeAPI.csproj", "{187870CC-6915-41C9-B1DB-19F117564D69}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{187870CC-6915-41C9-B1DB-19F117564D69}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{187870CC-6915-41C9-B1DB-19F117564D69}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{187870CC-6915-41C9-B1DB-19F117564D69}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{187870CC-6915-41C9-B1DB-19F117564D69}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F3389545-8428-4A5B-9582-3282F59CFC11}
+	EndGlobalSection
+EndGlobal

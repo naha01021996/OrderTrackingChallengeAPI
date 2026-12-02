@@ -1,0 +1,6 @@
+@OrderTrackingChallengeAPI_HostAddress = http://localhost:5122
+
+GET {{OrderTrackingChallengeAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
