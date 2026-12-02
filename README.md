@@ -37,7 +37,10 @@ The application follows Layered Architecture to maintain the separation of conce
 - SignalR realTime status Updates
 - Angular FrontEnd
 
-
+## Proposed Implementation
+ - Email Simulation: - The OrderEmails table is already created. A background worker would process pending emails and update their status. A unique constraint on OrderId prevents duplicate email records. 
+ - Automatic Status Progressing: Extend the background worker to update the order status based on the fulfillment type after configurable time intervals.
+ - SignalR: Integrate SignalR to notify the respective customer whenever the order status changes.
 
 
 ## Technical Decisions
